@@ -8,7 +8,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 
 # Install dependencies
-RUN npm install --production
+RUN --mount=type=cache,target=/root/.npm/ npm install --production
 
 # Copy the rest of project files into this image
 COPY . .
@@ -17,4 +17,4 @@ COPY . .
 EXPOSE 3000
 
 # Start the application
-CMD npm start
+ENTRYPOINT ["npm","start"]
