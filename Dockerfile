@@ -16,5 +16,7 @@ COPY . .
 # Expose application port
 EXPOSE 3000
 
+USER node
+
 # Start the application
 ENTRYPOINT ["npm","start"]
