@@ -22,7 +22,7 @@ spec:
 
       containers:
         - name: yelp-camp-container
-          image: shaikmustafa/testcamp:latest
+          image: 420151437707.dkr.ecr.us-east-1.amazonaws.com/corp-service/myimage:v1
           ports:
             - containerPort: 3000
 
