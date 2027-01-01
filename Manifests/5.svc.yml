@@ -8,8 +8,7 @@ spec:
     app: yelp-camp
   ports:
     - port: 80
-      targetPort: 3000
-	  
+      targetPort: 3000  
 ---
 
 apiVersion: v1
