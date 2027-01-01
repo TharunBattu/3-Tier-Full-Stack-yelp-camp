@@ -1,0 +1,100 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+
+metadata:
+  name: first-rollout
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: yelp-camp
+
+  template:
+    metadata:
+      labels:
+        app: yelp-camp
+
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: yelp-camp
+              topologyKey: kubernetes.io/hostname
+
+      containers:
+        - name: yelp-camp-container
+          image: 420151437707.dkr.ecr.us-east-1.amazonaws.com/corp-service/myimage:v1
+
+          ports:
+            - containerPort: 3000
+
+          envFrom:
+            - secretRef:
+                name: yelp-camp-secrets
+
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 5
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+
+          startupProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 0
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 30
+
+  strategy:
+    canary:
+      stableService: stable-svc
+      canaryService: canary-svc
+
+      trafficRouting:
+        istio:
+          virtualService:
+            name: my-vs
+            routes:
+              - primary
+
+      steps:
+        - setWeight: 20
+        - pause:
+            duration: 2m
+
+        - setWeight: 50
+        - pause:
+            duration: 2m
+
+        - setWeight: 70
+        - pause:
+            duration: 2m
+
+        - setWeight: 100
+        - pause:
+            duration: 2m
