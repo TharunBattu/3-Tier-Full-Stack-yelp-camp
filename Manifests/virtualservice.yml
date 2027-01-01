@@ -1,0 +1,17 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: my-vs
+spec:
+  hosts:
+    - myapp.example.com
+  http:
+    - name: primary
+	  route;
+	    - weight: 100
+		  destination: 
+		    host: stable-svc
+			
+		- weight: 0
+		  destination:
+		    host: canary-svc
