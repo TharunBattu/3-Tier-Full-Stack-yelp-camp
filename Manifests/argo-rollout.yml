@@ -15,7 +15,7 @@ spec:
     metadata:
       labels:
         app: yelp-camp
-        version: v1
+        version: v2
 
     spec:
       affinity:
@@ -26,12 +26,12 @@ spec:
                 labelSelector:
                   matchLabels:
                     app: yelp-camp
-                    version: v1
+                    version: v2
                 topologyKey: kubernetes.io/hostname
 
       containers:
         - name: yelp-camp-container
-          image: 420151437707.dkr.ecr.us-east-1.amazonaws.com/sample/myimage:v1
+          image: 420151437707.dkr.ecr.us-east-1.amazonaws.com/sample/myimage:v2
 
           ports:
             - containerPort: 3000
