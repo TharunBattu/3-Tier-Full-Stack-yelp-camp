@@ -1,0 +1,15 @@
+apiVersion: networking.istio.io/v1beta1
+kind: Gateway
+metadata:
+  name: my-istio-gateway
+spec:
+  selector:
+    istio: ingressgateway
+	
+  servers:
+    - hosts:
+	    - "afc47cafe6d1d4c9d9db3df3c6ee8ea5-1509387287.us-east-1.elb.amazonaws.com"
+	  port:
+	    number: 80
+		name: http
+		protocol: HTTP	
