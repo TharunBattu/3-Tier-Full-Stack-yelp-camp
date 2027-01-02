@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: stable-svc
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: yelp-camp
   ports:
@@ -16,7 +16,7 @@ kind: Service
 metadata:
   name: canary-svc
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: yelp-camp
   ports:
