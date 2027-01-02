@@ -29,7 +29,7 @@ spec:
 
       containers:
         - name: yelp-camp-container
-          image: 420151437707.dkr.ecr.us-east-1.amazonaws.com/sample/myimage:v2
+          image: 420151437707.dkr.ecr.us-east-1.amazonaws.com/sample/myimage:v1
 
           ports:
             - containerPort: 3000
