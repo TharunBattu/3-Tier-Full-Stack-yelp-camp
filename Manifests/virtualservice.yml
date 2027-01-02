@@ -5,6 +5,10 @@ metadata:
 spec:
   hosts:
     - myapp.example.com
+	
+  gateways:
+    - my-istio-gateway
+  
   http:
     - name: primary
 	  route;
