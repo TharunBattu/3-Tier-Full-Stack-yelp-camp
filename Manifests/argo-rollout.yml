@@ -19,15 +19,17 @@ spec:
     spec:
       affinity:
         podAntiAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            - labelSelector:
-                matchLabels:
-                  app: yelp-camp
-              topologyKey: kubernetes.io/hostname
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: yelp-camp
+                topologyKey: kubernetes.io/hostname
 
       containers:
         - name: yelp-camp-container
-          image: 420151437707.dkr.ecr.us-east-1.amazonaws.com/sample/myimage:v1
+          image: 420151437707.dkr.ecr.us-east-1.amazonaws.com/sample/myimage:v2
 
           ports:
             - containerPort: 3000
